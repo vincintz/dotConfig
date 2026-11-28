@@ -64,10 +64,6 @@
       "rev": "3b753cf8c6a4dcde6edee8827d464ba9b8c4a6f0",
       "src": "https://github.com/tpope/vim-fugitive"
     },
-    "vimdeck.nvim": {
-      "rev": "5590daaede0e65613f712a4daf98c1cd51df87dd",
-      "src": "https://github.com/ducks/vimdeck.nvim"
-    },
     "vimwiki": {
       "rev": "a54a3002e229c4b43d69ced170ff77663a5b2c40",
       "src": "https://github.com/vimwiki/vimwiki"

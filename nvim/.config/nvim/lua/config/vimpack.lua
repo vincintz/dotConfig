@@ -1,46 +1,10 @@
 local pack = vim.pack
 local kmap = vim.keymap
 
--- essentials
-pack.add({
-  'https://github.com/vimwiki/vimwiki',
-})
-
--- navigate
-pack.add({
-  'https://github.com/mrjones2014/smart-splits.nvim'
-})
--- at a tmux edge, hand focus to the neighbouring tmux pane instead of wrapping
-local tmux_flags = { left = '-L', right = '-R', up = '-U', down = '-D' }
-require('smart-splits').setup({
-  move = {
-    at_edge = function(ctx)
-      local flag = tmux_flags[ctx.direction]
-      if vim.env.TMUX and flag then
-        vim.fn.system({ 'tmux', 'select-pane', flag })
-      else
-        ctx.wrap()
-      end
-    end,
-  },
-})
-kmap.set('n', '<A-h>', require('smart-splits').resize_left)
-kmap.set('n', '<A-j>', require('smart-splits').resize_down)
-kmap.set('n', '<A-k>', require('smart-splits').resize_up)
-kmap.set('n', '<A-l>', require('smart-splits').resize_right)
-kmap.set('n', '<C-h>', require('smart-splits').move_cursor_left)
-kmap.set('n', '<C-j>', require('smart-splits').move_cursor_down)
-kmap.set('n', '<C-k>', require('smart-splits').move_cursor_up)
-kmap.set('n', '<C-l>', require('smart-splits').move_cursor_right)
-kmap.set('n', '<C-\\>', '<cmd>wincmd p<cr>')
-
-
 -- git
 pack.add({
   'https://github.com/tpope/vim-fugitive',
   'https://github.com/lewis6991/gitsigns.nvim',
-  'https://github.com/github/copilot.vim',
-  'https://github.com/ducks/vimdeck.nvim',
 })
 vim.api.nvim_exec([[
   function! ToggleGitStatus()
@@ -96,14 +60,18 @@ require("gitsigns").setup {
     map('n', '<leader>tw', gitsigns.toggle_word_diff)
   end
 }
--- telescope
+-- Copilot
 vim.pack.add({
-  'https://github.com/nvim-lua/plenary.nvim',
-  'https://github.com/nvim-telescope/telescope.nvim',
   'https://github.com/CopilotC-Nvim/CopilotChat.nvim',
+  'https://github.com/github/copilot.vim',
+  'https://github.com/nvim-lua/plenary.nvim',
 })
+vim.cmd.packadd('plenary.nvim')
+vim.cmd.packadd('CopilotChat.nvim')
+vim.cmd.packadd('copilot.vim')
 require('CopilotChat').setup({
   trusted_tools = false,
+  picker = 'telescope',
   window = {
     layout = 'float',
     width = 0.9,
@@ -113,16 +81,7 @@ require('CopilotChat').setup({
 })
 kmap.set('n', '<leader>1', '<cmd>CopilotChatModels<cr>', { desc = 'Select Copilot Model' })
 kmap.set('n', '<leader>2', '<cmd>CopilotChatToggle<cr>', { desc = 'Toggle Copilot Chat' })
-kmap.set('n', '<leader>3', function()
-  require('CopilotChat').ask('/Review', {
-    resources = { 'gitdiff:staged', 'gitdiff:unstaged' },
-  })
-end, { desc = 'Review code changes' })
-kmap.set('v', '<leader>zr', function()
-  require('CopilotChat').ask('/Review', {
-    resources = { 'selection' },
-  })
-end, { desc = 'Review selection' })
+vim.cmd.packadd('telescope.nvim')
 require('telescope').setup({
   defaults = {
     preview = {
@@ -137,6 +96,16 @@ require('telescope').setup({
     },
   },
 })
+kmap.set('n', '<leader>3', function()
+  require('CopilotChat').ask('/Review', {
+    resources = { 'gitdiff:staged', 'gitdiff:unstaged' },
+  })
+end, { desc = 'Review code changes' })
+kmap.set('v', '<leader>zr', function()
+  require('CopilotChat').ask('/Review', {
+    resources = { 'selection' },
+  })
+end, { desc = 'Review selection' })
 kmap.set('n', 'fg', '<cmd>Telescope git_files theme=ivy<cr>')
 kmap.set('n', 'fs', '<cmd>Telescope live_grep hidden=true theme=ivy<cr>')
 kmap.set('n', 'fb', '<cmd>Telescope buffers theme=ivy<cr>')
@@ -148,6 +117,7 @@ kmap.set('n', '<leader>q', '<cmd>Telescope quickfix theme=ivy<cr>')
 vim.pack.add({
   'https://github.com/nvim-mini/mini.files',
   'https://github.com/nvim-mini/mini.notify',
+  'https://github.com/nvim-mini/mini.icons',
 })
 local mn_files = require('mini.files')
 local mn_notify = require('mini.notify')
@@ -233,7 +203,6 @@ require('pi-nvim').setup({
 
 vim.pack.add({
     'https://github.com/nvim-treesitter/nvim-treesitter',
-    'https://github.com/nvim-mini/mini.icons',
     'https://github.com/nvim-tree/nvim-web-devicons',
     'https://github.com/MeanderingProgrammer/render-markdown.nvim',
 })
@@ -292,16 +261,14 @@ vim.api.nvim_create_autocmd('FileType', {
 
 -- git-worktree
 pack.add({
-  'https://github.com/nvim-lua/plenary.nvim',
-  'https://github.com/nvim-telescope/telescope.nvim',
   'https://github.com/ThePrimeagen/git-worktree.nvim'
 })
 require("git-worktree").setup({
-    change_directory_command = "cd",
-    update_on_change = true,
-    update_on_change_command = "e .",
-    clearjumps_on_change = true,
-    autopush = false,
+  change_directory_command = "cd",
+  update_on_change = true,
+  update_on_change_command = "e .",
+  clearjumps_on_change = true,
+  autopush = false,
 })
 -- telescope extension
 local status_ok, telescope = pcall(require, "telescope")
