@@ -42,4 +42,10 @@ kmap.set('n', '<C-k>', require('smart-splits').move_cursor_up)
 kmap.set('n', '<C-l>', require('smart-splits').move_cursor_right)
 kmap.set('n', '<C-\\>', '<cmd>wincmd p<cr>')
 
+kmap.set('n', 'fg', '<cmd>Telescope git_files theme=ivy<cr>')
+kmap.set('n', 'fs', '<cmd>Telescope live_grep hidden=true theme=ivy<cr>')
+kmap.set('n', 'fb', '<cmd>Telescope buffers theme=ivy<cr>')
+kmap.set('n', 'ff', '<cmd>Telescope find_files hidden=true theme=ivy<cr>')
+kmap.set('n', '<f1>', '<cmd>Telescope help_tags theme=ivy<cr>')
+kmap.set('n', '<leader>q', '<cmd>Telescope quickfix theme=ivy<cr>')
 
