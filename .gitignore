@@ -6,3 +6,4 @@ zsh/extra.zsh
 **/agent/*.bak
 **/agent/*.bak.txt
 **/agent/sessions/
+nvim-pack-lock.json
