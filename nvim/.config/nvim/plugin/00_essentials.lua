@@ -21,17 +21,30 @@ vim.cmd.packadd('vimwiki')
 pack.add({
   'https://github.com/mrjones2014/smart-splits.nvim'
 })
--- at a tmux edge, hand focus to the neighbouring tmux pane instead of wrapping
+vim.cmd.packadd('smart-splits.nvim')
+
+-- Move between Neovim windows and tmux panes, stopping instead of wrapping at every edge.
 local tmux_flags = { left = '-L', right = '-R', up = '-U', down = '-D' }
+local tmux_edges = {
+  left = 'pane_at_left',
+  right = 'pane_at_right',
+  up = 'pane_at_top',
+  down = 'pane_at_bottom',
+}
 require('smart-splits').setup({
   move = {
     at_edge = function(ctx)
       local flag = tmux_flags[ctx.direction]
-      if vim.env.TMUX and flag then
-        vim.fn.system({ 'tmux', 'select-pane', flag })
-      else
-        ctx.wrap()
+      local pane_edge = tmux_edges[ctx.direction]
+      if vim.env.TMUX and flag and pane_edge then
+        local at_tmux_edge = vim.fn.system({
+          'tmux', 'display-message', '-p', '#{' .. pane_edge .. '}',
+        })
+        if vim.v.shell_error == 0 and vim.trim(at_tmux_edge) == '0' then
+          vim.fn.system({ 'tmux', 'select-pane', flag })
+        end
       end
+      -- Deliberately do nothing in both tmux-edge and non-tmux cases: never ctx.wrap().
     end,
   },
 })
