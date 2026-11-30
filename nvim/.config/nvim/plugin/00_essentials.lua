@@ -6,7 +6,10 @@ pack.add({
   'https://github.com/vimwiki/vimwiki',
   'https://github.com/nvim-lua/plenary.nvim',
   'https://github.com/nvim-telescope/telescope.nvim',
+  'https://github.com/rachartier/tiny-cmdline.nvim',
 })
+
+require("vim._core.ui2").enable({})
 
 -- vim.pack installs these under pack/*/opt; load their runtime paths explicitly
 -- before modules in lua/config/vimpack.lua are required.
