@@ -48,6 +48,28 @@ kmap.set('v', '<leader>zr', function()
   })
 end, { desc = 'Review selection' })
 
+vim.g.copilot_enabled = false
+vim.g.copilot_no_tab_map = true
+local function set_copilot_accept(buf)
+  vim.keymap.set("i", "<C-j>", 'copilot#Accept("\\<CR>")', {
+    buffer = buf,
+    expr = true,
+    replace_keycodes = false,
+    silent = true,
+  })
+end
+
+set_copilot_accept(nil)
+
+-- Some wiki plugins install buffer-local insert-mode mappings that otherwise
+-- override the global Copilot accept mapping (vimwiki is one of them).
+vim.api.nvim_create_autocmd({ 'BufEnter', 'InsertEnter' }, {
+  desc = 'Ensure Copilot accept works in every buffer',
+  callback = function(args)
+    set_copilot_accept(args.buf or 0)
+  end,
+})
+
 -- pi-nvim (bridge to pi coding agent)
 pack.add({
   'https://github.com/carderne/pi-nvim',
